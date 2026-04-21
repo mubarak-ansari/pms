@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Management Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>ProjectHub</h1>
+                <p>Collaborative Project Management</p>
+            </div>
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Login</button>
+            </form>
+            <div id="login-error" class="login-error"></div>
+            
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-app" class="main-app" style="display: none;">
+        <div class="container">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>ProjectHub</h2>
+                    <div class="user-info">
+                        <img id="sidebar-avatar" src="images/user-avatar.svg" alt="User" class="avatar">
+                        <div>
+                            <div id="sidebar-name">User</div>
+                            <div id="sidebar-role" class="user-role">Role</div>
+                        </div>
+                    </div>
+                </div>
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li><a href="#" class="active" data-view="dashboard">Dashboard</a></li>
+                        <li><a href="#" data-view="projects">Projects</a></li>
+                        <li><a href="#" data-view="tasks">Tasks</a></li>
+                        <li><a href="#" data-view="team">Team</a></li>
+                        <li><a href="#" data-view="calendar">Calendar</a></li>
+                        <li><a href="#" data-view="reports">Reports</a></li>
+                        <li id="admin-nav" style="display: none;"><a href="#" data-view="admin">Admin Panel</a></li>
+                    </ul>
+                </nav>
+            </aside>
+            <main class="main-content">
+                <header class="header">
+                    <div class="header-left">
+                        <button class="menu-toggle" id="menu-toggle">☰</button>
+                        <h1 id="page-title">Dashboard</h1>
+                    </div>
+                    <div class="header-right">
+                        <input type="text" placeholder="Search..." class="search-input">
+                        <button class="btn-primary" id="add-project-btn">+ New Project</button>
+                        <div class="user-menu">
+                            <div class="user-profile">
+                                <img id="header-avatar" src="images/user-avatar.svg" alt="User" class="avatar">
+                                <div class="user-details">
+                                    <span id="header-name">User</span>
+                                    <span id="header-role" class="user-role">Role</span>
+                                </div>
+                                <span class="dropdown-arrow">▼</span>
+                            </div>
+                            <div class="user-dropdown" id="user-dropdown">
+                                <div class="dropdown-item user-info">
+                                    <strong id="dropdown-name">User</strong>
+                                    <small id="dropdown-role">Role</small>
+                                    <small id="dropdown-email">email@company.com</small>
+                                </div>
+                                <div class="dropdown-divider"></div>
+                                <a href="#" class="dropdown-item" id="profile-link">Profile Settings</a>
+                                <a href="#" class="dropdown-item" id="logout-link">Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+                <div class="content" id="content">
+                    <!-- Dashboard View -->
+                    <div id="dashboard-view" class="view active">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <h3>Total Projects</h3>
+                                <p id="total-projects">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Active Tasks</h3>
+                                <p id="active-tasks">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Completed Tasks</h3>
+                                <p id="completed-tasks">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Team Members</h3>
+                                <p id="team-members">0</p>
+                            </div>
+                        </div>
+                        <div class="recent-activity">
+                            <h2>Recent Activity</h2>
+                            <ul id="activity-list">
+                                <!-- Activity items will be populated by JS -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Projects View -->
+                    <div id="projects-view" class="view">
+                        <div class="projects-header">
+                            <h2>My Projects</h2>
+                            <button class="btn-primary" id="create-project-btn">Create Project</button>
+                        </div>
+                        <div class="projects-grid" id="projects-grid">
+                            <!-- Projects will be populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Tasks View -->
+                    <div id="tasks-view" class="view">
+                        <div class="tasks-header">
+                            <h2>All Tasks</h2>
+                            <button class="btn-primary" id="create-task-btn">Create Task</button>
+                        </div>
+                        <div class="tasks-container">
+                            <div class="task-columns">
+                                <div class="task-column">
+                                    <h3>To Do</h3>
+                                    <div class="task-list" id="todo-list"></div>
+                                </div>
+                                <div class="task-column">
+                                    <h3>In Progress</h3>
+                                    <div class="task-list" id="inprogress-list"></div>
+                                </div>
+                                <div class="task-column">
+                                    <h3>Done</h3>
+                                    <div class="task-list" id="done-list"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team View -->
+                    <div id="team-view" class="view">
+                        <h2>Team Members</h2>
+                        <div class="team-grid" id="team-grid">
+                            <!-- Team members will be populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Calendar View -->
+                    <div id="calendar-view" class="view">
+                        <h2>Calendar</h2>
+                        <div class="calendar-container">
+                            <div class="calendar-header">
+                                <button id="prev-month">‹</button>
+                                <h3 id="calendar-month-year">April 2024</h3>
+                                <button id="next-month">›</button>
+                            </div>
+                            <div class="calendar-grid" id="calendar-grid">
+                                <!-- Calendar will be populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reports View -->
+                    <div id="reports-view" class="view">
+                        <h2>Reports</h2>
+                        <div class="reports-container">
+                            <div class="chart-placeholder">
+                                <h3>Project Progress</h3>
+                                <canvas id="progress-chart"></canvas>
+                            </div>
+                            <div class="chart-placeholder">
+                                <h3>Task Distribution</h3>
+                                <canvas id="task-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Admin Panel View -->
+                    <div id="admin-view" class="view">
+                        <h2>Admin Panel</h2>
+                        <div class="admin-container">
+                            <div class="admin-section">
+                                <h3>User Management</h3>
+                                <button class="btn-primary" id="add-user-btn">Add New User</button>
+                                <div class="users-list" id="users-list">
+                                    <!-- Users will be populated by JS -->
+                                </div>
+                            </div>
+                            <div class="admin-section">
+                                <h3>System Settings</h3>
+                                <div class="settings-grid">
+                                    <div class="setting-item">
+                                        <label for="allow-registration">Allow Self Registration</label>
+                                        <input type="checkbox" id="allow-registration">
+                                    </div>
+                                    <div class="setting-item">
+                                        <label for="email-notifications">Email Notifications</label>
+                                        <input type="checkbox" id="email-notifications" checked>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="project-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-title">Create New Project</h2>
+            <form id="project-form">
+                <div class="form-group">
+                    <label for="project-name">Project Name</label>
+                    <input type="text" id="project-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="project-description">Description</label>
+                    <textarea id="project-description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="project-deadline">Deadline</label>
+                    <input type="date" id="project-deadline">
+                </div>
+                <div class="form-group">
+                    <label for="project-priority">Priority</label>
+                    <select id="project-priority">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Save Project</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="task-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="task-modal-title">Create New Task</h2>
+            <form id="task-form">
+                <div class="form-group">
+                    <label for="task-name">Task Name</label>
+                    <input type="text" id="task-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="task-description">Description</label>
+                    <textarea id="task-description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="task-project">Project</label>
+                    <select id="task-project">
+                        <!-- Projects will be populated by JS -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="task-priority">Priority</label>
+                    <select id="task-priority">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="task-status">Status</label>
+                    <select id="task-status">
+                        <option value="todo">To Do</option>
+                        <option value="inprogress">In Progress</option>
+                        <option value="done">Done</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="task-assignee">Assignee</label>
+                    <select id="task-assignee">
+                        <!-- Team members will be populated by JS -->
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Save Task</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="user-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="user-modal-title">Add New User</h2>
+            <form id="user-form">
+                <div class="form-group">
+                    <label for="user-name">Full Name</label>
+                    <input type="text" id="user-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-username">Username</label>
+                    <input type="text" id="user-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-email">Email</label>
+                    <input type="email" id="user-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-role">Role</label>
+                    <select id="user-role" required>
+                        <option value="employee">Employee</option>
+                        <option value="manager">Manager</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="user-password">Password</label>
+                    <input type="password" id="user-password" required>
+                </div>
+                <button type="submit" class="btn-primary">Create User</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
